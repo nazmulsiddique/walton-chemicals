@@ -14,7 +14,7 @@ const Header = () => {
     const pathname = usePathname();
   return (
     <header className="border-b border-b-darkBlue/10">
-        <Container className="py-5">
+        <Container className="py-2">
             <nav>
                 <div className="flex justify-between items-center">
                     <div className="logo">
@@ -24,9 +24,38 @@ const Header = () => {
                     </div>
                     <div className="nav-item hidden md:inline-flex gap-7 items-center uppercase tracking-wide font-medium">
                         {NavbarData?.map((item) => (
-                            <Link key={item?.title} href={item?.href} className={`hover:text-lightOrange hoverEffect relative group overflow-x-hidden ${pathname === item?.href ? "text-lightOrange" : "text-darkBlue"}`}> {item?.title}
-                            <span className={`w-full  h-px bg-lightOrange inline-block absolute left-0 bottom-0 group-hover:translate-x-0 hoverEffect ${pathname == item?.href ? "translate-x-0" : "-translate-x-[105%]"}`}></span>
+                            <div key={item?.title} className="relative group">
+                            <Link
+                                href={item?.href}
+                                className={`hover:text-lightOrange hoverEffect ${
+                                pathname === item?.href ? "text-lightOrange" : "text-darkBlue"
+                                }`}
+                            >
+                                {item?.title}
+                                
                             </Link>
+
+                            {/* Dropdown Menu */}
+                            {item?.children && (
+                                <div className="absolute left-0 top-full mt-6 w-48 bg-white shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible hoverEffect">
+                                {item.children.map((child) => (
+                                    <Link
+                                    key={child.title}
+                                    href={child.href}
+                                    className="block px-4 py-2 text-darkBlue hover:bg-lightOrange/10 hover:text-lightOrange"
+                                    >
+                                    {child.title}
+                                    
+                                    </Link>
+                                ))}
+                                </div>
+                            )}
+                            </div>
+
+
+
+
+
                         ))}
                     </div>
                     <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="inline-flex md:hidden">
